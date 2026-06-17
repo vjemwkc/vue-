@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记事本</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* 序号靠左 */
+        .index {
+            text-align: left;
+            color: #999;
+        }
+
+        /* 待办事项靠右 */
+        .content {
+            text-align: right;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .todo {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 500px;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f5f5f5;
+        }
+
+        /* 输入框去掉边框，和待办事项长宽一样 */
+        input {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            text-align: right;  /* 输入文字靠右，和待办事项一致 */
+            background: transparent;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        input:focus {
+            border-bottom-color: #42b983;
+        }
+
+        /* 删除按钮样式 */
+        .X {
+            cursor: pointer;
+            padding: 0 8px;
+            color: #ccc;
+            transition: all 0.3s;
+        }
+
+        .X:hover {
+            color: red;
+            transform: scale(1.2);
+        }
+
+        /* 底部信息栏 */
+        .info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* 总数靠左 */
+        .items-count {
+            text-align: left;
+        }
+
+        /* clear靠右 */
+        .clear-btn {
+            text-align: right;
+            cursor: pointer;
+            color: #ff6b6b;
+        }
+
+        .clear-btn:hover {
+            text-decoration: none;
+        }
+
+        /* 列表项布局：序号靠左，内容靠右，删除按钮在右侧 */
+        .item-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .item-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="todo">
+            <h1>📝 记事本</h1>
+            
+            <input type="text" 
+                   @keyup.enter="add" 
+                   v-model="newitem" 
+                   placeholder="输入新事项...">
+            
+            <ul>
+                <li v-for="(item, index) in todo" :key="index">
+                    <div class="item-left">
+                        <span class="index">{{index + 1}}.</span>
+                        <span class="content">{{item}}</span>
+                    </div>
+                    <div class="item-right">
+                        <span @click="del(index)" class="X">✕</span>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="info">
+                <span class="items-count">📋 共 {{todo.length}} 条记录</span>
+                <span @click="clear" class="clear-btn">🗑️ 清空</span>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue/dist/vue.js"></script>
+    <script>
+        var app = new Vue({
+            el: "#app",
+            data: {
+                todo: ["吃饭", "喝水", "睡觉", "飞行"],
+                newitem: "",
+            },
+            methods: {
+                add: function() {
+                    if (this.newitem.trim()) {
+                        this.todo.push(this.newitem);
+                        this.newitem = '';
+                    }
+                },
+                clear: function() {
+                    if (confirm('确定要清空所有记事吗？')) {
+                        this.todo = [];
+                    }
+                },
+                del: function(index) {
+                    this.todo.splice(index, 1);
+                }
+            }
+        })
+    </script>
+</body>
+</html>
